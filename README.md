@@ -1,7 +1,7 @@
 # Subject-24: Zero Trust & Remote/Mobile Architecture (Deep Architect X-Ray)
 
 Production-hardened AWS Zero Trust (NIST SP 800-207/207A/233, SP 1800-35/37) & Enterprise Mobile Security (SP 800-124r2) guardrails (`HARDENED & VERIFIED: 100% | VULNERABLE / FAILED: 0`).
-> **Bangla Operation Manual:** See [`MANUAL_BN.md`](./MANUAL_BN.md) for full Bengali operational runbooks.
+> **Production Operation Manual:** See [`OPERATION_MANUAL.md`](./OPERATION_MANUAL.md) for step-by-step execution pipelines, error troubleshooting, and emergency kill-switches.
 
 ## `code_01_verified_access_trust_provider.py`
 - **Linked Notes:** `Subject-24 -> Notes [1, 2, 3]`
