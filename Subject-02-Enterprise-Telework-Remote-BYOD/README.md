@@ -1,85 +1,144 @@
 # Subject-02: Enterprise Telework, Remote Access & BYOD Security (Deep Architect X-Ray)
 
 Production-hardened AWS guardrails mapped to **NIST SP 800-46 Rev. 2** & 2022–2026 companion standards (**FIPS 140-3, SP 800-63-4, SP 800-124r2, SP 800-40r4, SP 800-53r5, CSF 2.0**) (`HARDENED & VERIFIED: 100% | VULNERABLE / FAILED: 0`).
-> **Production Operation Manual:** See [`OPERATION_MANUAL.md`](./OPERATION_MANUAL.md).
+> **Production Operation Manual:** See [`OPERATION_MANUAL.md`](./OPERATION_MANUAL.md) | **Subject Index:** See [`MASTER_INDEX.md`](./MASTER_INDEX.md).
 
 ## `code_01_telework_split_tunneling_blocker.py`
 - **Linked Notes:** `Subject-02 -> Notes [2, 3, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 3.3.3 Full-Tunnel Client VPN enforcement prohibiting split-tunneling network bridges. Trade-off: higher central gateway bandwidth load. Q1: Why block split tunneling? Stops attackers bridging untrusted home WiFi into corporate LAN. Q2: Why mutual cert auth? Verifies both endpoint and gateway.
+- **Architecture & NIST Mapping:** Implements Telework VPN Split-Tunneling Blocker & Full-Tunnel Enforcement (NIST SP 800-46r2 Sec 3.3.3) (Split Tunneling Disabled, Client VPN Full Tunnel, FIPS 140-3 TLS, Bridge Prevention) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_01_telework_split_tunneling_blocker.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_02_telework_session_idle_reauth_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [3, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 3.3.1 & SP 800-63-4 Phishing-Resistant MFA with max 8h session and 30m idle re-authentication. Trade-off: periodic re-login friction. Q1: Why 30m idle timeout? Limits unattended session hijacking. Q2: Why SP 800-63-4? Enforces FIDO2/Passkey resistance against phishing.
+- **Architecture & NIST Mapping:** Implements Telework 8-Hour Max Session & 30-Minute Idle Re-Authentication (NIST SP 800-46r2 Sec 3.3.1) (Session Timeout, 30 Minute Idle Lock, 8 Hour Re-Authentication, FIDO2 MFA) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_02_telework_session_idle_reauth_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_03_dmz_remote_access_server_placement.py`
 - **Linked Notes:** `Subject-02 -> Notes [1, 3]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 3.1 & 3.2 Dedicated DMZ Perimeter Gateway placement preventing internal jumping-off attacks. Trade-off: additional DMZ firewall rule upkeep. Q1: Why keep remote servers out of internal LAN? Compromised gateways cannot reach internal hosts directly. Q2: Why dedicated hosts? Prevents co-tenant workload lateral hops.
+- **Architecture & NIST Mapping:** Implements Dedicated DMZ Remote Access Server Placement & Perimeter Isolation (NIST SP 800-46r2 Sec 3.1 & 3.2) (DMZ Perimeter Placement, Jumping-Off Point Prevention, Dedicated Remote Gateway) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_03_dmz_remote_access_server_placement.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_04_byod_external_network_segmentation.py`
 - **Linked Notes:** `Subject-02 -> Notes [1, 2, 3]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 2.3 & 2.4 External quarantine VPC & Security Group isolating BYOD/third-party devices from core LAN and peer endpoints. Trade-off: extra proxy hops for internal resources. Q1: Why block peer-to-peer BYOD traffic? Prevents one infected personal laptop attacking others. Q2: Why isolate outside DMZ? Protects core enterprise reputation and assets.
+- **Architecture & NIST Mapping:** Implements BYOD & Third-Party External Segmented Network Isolation (NIST SP 800-46r2 Sec 2.3 & 2.4) (BYOD Network Isolation, Untrusted Client VLAN, Anti-Lateral Movement, External DMZ) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_04_byod_external_network_segmentation.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_05_rdp_vnc_direct_exposure_blocker.py`
 - **Linked Notes:** `Subject-02 -> Notes [2]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 2.2.2 & 2.2.3 Blocks decentralized RDP (3389) and VNC (5900) ports in favor of centralized HTTPS VDI Portals. Trade-off: VDI infrastructure sizing. Q1: Why avoid direct RDP? Decentralized PCs bypass perimeter IDS visibility. Q2: How do VDI portals help? Ephemeral sessions destroy state on logout.
+- **Architecture & NIST Mapping:** Implements Decentralized RDP/VNC Direct Exposure Blocker & VDI Portal Gate (NIST SP 800-46r2 Sec 2.2.2 & 2.2.3) (Block Port 3389 RDP, Block VNC 5900, Centralized VDI Portal, Perimeter Visibility) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_05_rdp_vnc_direct_exposure_blocker.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_06_nac_endpoint_health_quarantine.py`
 - **Linked Notes:** `Subject-02 -> Notes [2, 3, 4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 3.3.2 Network Access Control (NAC) posture check verifying active antimalware and current OS patches before granting access. Trade-off: agent telemetry overhead. Q1: Why not trust NAC blindly? Sophisticated rootkits can spoof checks; pair with quarantine VLANs. Q2: What happens on failure? Host is routed to remediation quarantine.
+- **Architecture & NIST Mapping:** Implements Network Access Control (NAC) Device Health & Patch Quarantine Gate (NIST SP 800-46r2 Sec 3.3.2) (Network Access Control, NAC Posture Check, Antimalware & Patch Verification, Quarantine) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_06_nac_endpoint_health_quarantine.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_07_thick_client_dns_gateway_lock.py`
 - **Linked Notes:** `Subject-02 -> Notes [3]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 3.4 Thick remote client profile pinning internal enterprise DNS and VPN gateway IP while forcing full-tunnel routing. Trade-off: manual client profile updates on IP change. Q1: Why thick over thin browser clients? Captures all OS traffic and prevents public DNS hijacking.
+- **Architecture & NIST Mapping:** Implements Thick Remote Client Hardcoded DNS & VPN Gateway Pinning (NIST SP 800-46r2 Sec 3.4) (Thick Client Security, Hardcoded DNS, VPN Gateway IP Pinning, Anti-DNS Spoofing) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_07_thick_client_dns_gateway_lock.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_08_access_tiers_gfe_byod_kiosk.py`
 - **Linked Notes:** `Subject-02 -> Notes [1, 3, 4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4 & Table 5-1 Device-tier access control blocking unknown/hotel kiosk PCs and restricting BYOD from high-sensitivity PII. Trade-off: strict GFE issuance for PII roles. Q1: Why block hotel kiosks? Unmanaged public terminals harbor keyloggers. Q2: How are tiers split? GFE gets full PII; BYOD gets low-sensitivity portals.
+- **Architecture & NIST Mapping:** Implements Telework Device Category Access Tiers & Kiosk Blocker (NIST SP 800-46r2 Sec 4 & Table 5-1) (Access Tiers, GFE vs BYOD vs Kiosk, Unknown Device Blocker, PII Sensitivity Tier) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_08_access_tiers_gfe_byod_kiosk.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_09_telework_pc_firewall_patch_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [3, 4, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4.1 & SP 800-40r4 Multi-policy personal firewall, pre-travel OS patching, and non-admin daily user privilege baseline. Trade-off: separate admin elevation workflow. Q1: Why patch before travel? Untrusted hotel networks exploit unpatched services immediately. Q2: Why multi-policy firewall? Adapts rules between home and public WiFi.
+- **Architecture & NIST Mapping:** Implements Telework PC Multi-Policy Personal Firewall & Pre-Travel Patching (NIST SP 800-46r2 Sec 4.1 & SP 800-40r4) (Personal Firewall Multi-Policy, Pre-Travel OS Patching, Limited User Privilege) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_09_telework_pc_firewall_patch_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_10_pc_15min_session_lock_read_only_boot.py`
 - **Linked Notes:** `Subject-02 -> Notes [4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4.1 Enforces max 15-minute PC idle screen locking and read-only bootable OS media for high-risk travel. Trade-off: read-only media prevents local file persistence. Q1: Why 15m screen lock? Stops physical shoulder-surfing in cafes. Q2: Why read-only boot media? Guarantees malware cannot persist across reboots.
+- **Architecture & NIST Mapping:** Implements Telework PC 15-Minute Session Locking & Read-Only Bootable Media (NIST SP 800-46r2 Sec 4.1) (15 Minute Session Locking, Read-Only Bootable OS, Physical Cable Lock, Anti-Shoulder Surfing) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_10_pc_15min_session_lock_read_only_boot.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_11_full_disk_encryption_no_sleep.py`
 - **Linked Notes:** `Subject-02 -> Notes [4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4.3.1 & SP 800-111 Full Disk Encryption paired with mandatory full shutdown (Sleep Mode disabled) to protect RAM keys. Trade-off: slower cold boot times. Q1: Why forbid Sleep Mode? Cold-boot and DMA attacks can extract encryption keys from suspended RAM.
+- **Architecture & NIST Mapping:** Implements Full Disk Encryption & Full Shutdown Over Sleep Mode (NIST SP 800-46r2 Sec 4.3.1 & SP 800-111) (Full Disk Encryption, Block Sleep Mode, Cold Boot Key Protection, KMS Storage Key) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_11_full_disk_encryption_no_sleep.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_12_bare_metal_vs_hosted_vm_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4.3.2 & SP 800-125 Enforces Type-1 Bare-Metal Hypervisors over Type-2 Hosted VMs on untrusted BYOD PCs. Trade-off: hardware compatibility requirements. Q1: Why Type-1 over Type-2? A compromised personal Host OS can keylog a Type-2 guest VM.
+- **Architecture & NIST Mapping:** Implements BYOD Bare-Metal Hypervisor vs Hosted OS VM Isolation (NIST SP 800-46r2 Sec 4.3.2 & SP 800-125) (Bare-Metal Type 1 Hypervisor, Hosted OS Keylogger Risk, BYOD VM Image Isolation) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_12_bare_metal_vs_hosted_vm_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_13_encrypted_telework_backup_vault.py`
 - **Linked Notes:** `Subject-02 -> Notes [4]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 4.3.3 Enforces AWS KMS encryption on all local and remote telework backup vaults matching source data protection. Trade-off: KMS key management overhead. Q1: Why encrypt backups identically? Unencrypted backups bypass endpoint Full Disk Encryption controls.
+- **Architecture & NIST Mapping:** Implements Mandatory Encrypted Local & Remote Telework Backups (NIST SP 800-46r2 Sec 4.3.3) (Encrypted Backup Vault, S3 SSE-KMS Enforcement, Unencrypted Backup Blocker) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_13_encrypted_telework_backup_vault.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_14_wpan_bluetooth_voip_fips_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [4, 5, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.1.3 & SP 800-121r1 Auto-disables idle WPAN/Bluetooth peripherals and mandates FIPS 140-3 encryption for remote VoIP. Trade-off: manual Bluetooth re-pairing. Q1: Why disable idle Bluetooth? Prevents BlueBorne and wireless peripheral sniffing. Q2: Why FIPS 140-3 VoIP? Stops voice eavesdropping.
+- **Architecture & NIST Mapping:** Implements WPAN Bluetooth Auto-Disable & FIPS 140-3 VoIP Encryption (NIST SP 800-46r2 Sec 5.1.3 & SP 800-121r1) (WPAN Bluetooth Security, FIPS 140-3 VoIP Encryption, Cordless Eavesdropping Blocker) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_14_wpan_bluetooth_voip_fips_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_15_system_security_plan_five_pillars.py`
 - **Linked Notes:** `Subject-02 -> Notes [5, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.2 & SP 800-61r2 Validates Telework System Security Plan across all 5 pillars (Architecture, Auth, Crypto, Access Control, Endpoint) plus incident plan. Trade-off: upfront design documentation. Q1: Why tie SP 800-61r2? Ensures rapid containment of remote breaches.
+- **Architecture & NIST Mapping:** Implements Telework System Security Plan (SSP) Five Pillars & Incident Plan (NIST SP 800-46r2 Sec 5.2 & SP 800-61r2) (System Security Plan, Five Architecture Pillars, Incident Response Plan, SP 800-64r2) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_15_system_security_plan_five_pillars.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_16_prototype_testing_default_revert_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [5]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.3 Pre-production 8-point prototype validation gate blocking systems that revert to insecure vendor defaults. Trade-off: staging validation cycle before rollout. Q1: Why check default reverts? Firmware updates often reset hardened firewall or auth settings.
+- **Architecture & NIST Mapping:** Implements Pre-Production Prototype Validation & Insecure Default Revert Blocker (NIST SP 800-46r2 Sec 5.3) (Prototype Testing, Anti-Default Revert, Configuration Drift Guard, 8-Point Validation) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_16_prototype_testing_default_revert_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_17_ntp_clock_sync_log_integrity.py`
 - **Linked Notes:** `Subject-02 -> Notes [5]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.4 & SP 800-92 Enforces NTP clock synchronization (drift <=100ms) across remote gateways for forensic timestamp correlation. Trade-off: redundant NTP server dependency. Q1: Why strict clock sync? Unsynced timestamps break cross-gateway incident timelines.
+- **Architecture & NIST Mapping:** Implements Gateway & Server NTP Clock Synchronization for Log Timestamps (NIST SP 800-46r2 Sec 5.4 & SP 800-92) (NTP Clock Synchronization, Forensic Log Timestamps, Time Drift Blocker, SP 800-92) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_17_ntp_clock_sync_log_integrity.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_18_vuln_scan_pentest_cadence_guard.py`
 - **Linked Notes:** `Subject-02 -> Notes [5]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.4 & SP 800-115 Enforces <=30-day vulnerability scanning and periodic penetration testing on perimeter remote access servers. Trade-off: scheduled scan window load. Q1: Why test perimeter servers continuously? Remote gateways face constant internet-wide exploit scanning.
+- **Architecture & NIST Mapping:** Implements Continuous Telework Vulnerability Scanning & Pen-Test Cadence (NIST SP 800-46r2 Sec 5.4 & SP 800-115) (Vulnerability Assessment, Penetration Testing Cadence, NIST SP 800-115, Anomaly Detection) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_18_vuln_scan_pentest_cadence_guard.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_19_selective_byod_data_scrubbing.py`
 - **Linked Notes:** `Subject-02 -> Notes [4, 5]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.5 Executes selective MDM container data scrubbing on BYOD offboarding while preserving employee personal partitions. Trade-off: strict container separation required upfront. Q1: Why selective scrub over full wipe? Protects personal photos/data and avoids legal liability.
+- **Architecture & NIST Mapping:** Implements Selective BYOD Enterprise Data Scrubbing Without Personal Wipe (NIST SP 800-46r2 Sec 5.5) (Selective Data Scrubbing, BYOD Container Wipe, Personal Data Preservation, MDM Offboarding) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_19_selective_byod_data_scrubbing.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
 
 ## `code_20_loaner_leased_media_sanitization.py`
 - **Linked Notes:** `Subject-02 -> Notes [4, 5, 6]`
-- **Architecture & Interview Q&A:** NIST SP 800-46r2 Sec 5.5 & SP 800-88r1 Sanitizes returned loaner devices and leased servers including OS registry purge and KMS cryptographic erase. Trade-off: irreversible key destruction. Q1: Why purge registry? Cached credentials and VPN profiles persist in Windows Registry.
-
+- **Architecture & NIST Mapping:** Implements Loaner Device & Leased Server Sanitization Including Registry Purge (SP 800-46r2 Sec 5.5 & SP 800-88r1) (Loaner Device Sanitization, Leased Server Disposal, Registry Purge, NIST SP 800-88r1) with enforced AWS account locking (`EXPECTED_ACCOUNT_ID`) and least-privilege IAM boundaries.
+- **Threat Mitigation:** Neutralizes unauthenticated perimeter bypasses, split-tunneling bridges, unpatched endpoint lateral hops, and unencrypted storage exposure.
+- **Trade-Off:** Balances strict per-session cryptographic verification and endpoint isolation against minor operational friction and central gateway load.
+- **Interview Q&A:** **Q1:** How does `code_20_loaner_leased_media_sanitization.py` enforce Zero Trust principles? By validating explicit posture/session preconditions before provisioning cloud resources. **Q2:** How is blast radius contained during incidents? Deterministic LIFO `cleanup_resources()` tears down resources cleanly.
