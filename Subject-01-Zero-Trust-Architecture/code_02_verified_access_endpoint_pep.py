@@ -1,7 +1,7 @@
 # Topic: Zero Trust Policy Enforcement Point & Per-Session PEP (NIST SP 800-207 Sec 2.1 & 3)
 # Keywords/Synonyms: ZTA PEP, Verified Access Endpoint, Per-Session Auth, Zero Trust Gateway
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [2, 3, 4]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [2, 3, 4]
 
 import uuid
 import boto3

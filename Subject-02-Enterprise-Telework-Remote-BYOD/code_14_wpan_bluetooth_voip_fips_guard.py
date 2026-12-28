@@ -1,7 +1,7 @@
-# Topic: Supply-Chain FIPS 140-3 Hardware Attestation & Lock-Screen Guard (SP 800-124r2 Sec 3.1.3, 3.1.10 & 4.3.4)
-# Keywords/Synonyms: FIPS 140-3 CMVP, Supply Chain Security, Hardware Keystore, Lock Screen Timeout
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [8, 9]
+# Topic: WPAN Bluetooth Auto-Disable & FIPS 140-3 VoIP Encryption (NIST SP 800-46r2 Sec 5.1.3 & SP 800-121r1)
+# Keywords/Synonyms: WPAN Bluetooth Security, FIPS 140-3 VoIP Encryption, Cordless Eavesdropping Blocker
+# Cloud, Pillar & Subject: AWS | Enterprise Telework & Remote BYOD | Subject-02
+# Linked Notes: Subject-02 -> Notes [4, 5, 6]
 
 import json
 import boto3
@@ -16,40 +16,37 @@ LEAST_PRIVILEGE_POLICY = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "HardwareFIPSAndLockScreenPolicy",
+            "Sid": "EnforceWPANAndVoIPSecurity",
             "Effect": "Allow",
             "Action": ["ssm:PutParameter", "ssm:DeleteParameter"],
-            "Resource": f"arn:aws:ssm:{REGION}:{EXPECTED_ACCOUNT_ID}:parameter/zta/hw/*",
+            "Resource": f"arn:aws:ssm:{REGION}:{EXPECTED_ACCOUNT_ID}:parameter/telework/comms/*",
             "Condition": {"StringEquals": {"aws:SourceAccount": EXPECTED_ACCOUNT_ID}}
         }
     ]
 }
 
-
 def verify_account_lock(sts_client=None):
     client = sts_client or boto3.client("sts", region_name=REGION)
     if client.get_caller_identity().get("Account") != EXPECTED_ACCOUNT_ID:
-        raise PermissionError("Account lock mismatch on Hardware FIPS Guard")
+        raise PermissionError("Account lock mismatch on WPAN/VoIP Guard")
     return True
 
-
-def verify_hardware_and_lockscreen(ssm_client=None, cmvp_validated=True, idle_timeout_sec=120, show_lock_notif=False):
-    if not cmvp_validated or idle_timeout_sec > 300 or show_lock_notif:
-        raise ValueError("NIST SP 800-124r2 Sec 3.1.3/3.1.10 Violation: Non-FIPS hardware or weak lock screen")
+def enforce_wpan_and_voip_policy(ssm_client=None, bluetooth_idle_off=True, voip_fips140=True):
+    if not bluetooth_idle_off or not voip_fips140:
+        raise ValueError("NIST SP 800-46r2 Sec 5.1.3 Violation: WPAN/Bluetooth must disable when idle and VoIP requires FIPS 140")
     ssm = ssm_client or boto3.client("ssm", region_name=REGION)
-    key = "/zta/hw/baseline-01"
+    key = "/telework/comms/wpan-voip"
     try:
         ssm.put_parameter(
             Name=key,
-            Value=json.dumps({"cmvp": True, "timeout_sec": idle_timeout_sec, "hide_notifications": True}),
+            Value=json.dumps({"bluetooth_auto_off": True, "voip_encryption": "FIPS-140-3"}),
             Type="String",
             Overwrite=True
         )
         CREATED_RESOURCES.append(("ssm_param", key))
         return key
     except ClientError as err:
-        raise RuntimeError(f"Hardware baseline error: {err.response['Error']['Code']}") from err
-
+        raise RuntimeError(f"WPAN/VoIP policy error: {err.response['Error']['Code']}") from err
 
 def cleanup_resources(ssm_client=None):
     ssm = ssm_client or boto3.client("ssm", region_name=REGION)

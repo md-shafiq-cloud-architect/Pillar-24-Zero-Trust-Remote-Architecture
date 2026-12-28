@@ -1,7 +1,7 @@
 # Topic: Non-Person Entity (NPE) & Service Account Confused Deputy Guard (NIST SP 800-207 Sec 5.7)
 # Keywords/Synonyms: Non-Person Entity, NPE Security, Confused Deputy Prevention, SourceAccount Lock
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [4, 5, 13]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [4, 5, 13]
 
 import boto3
 from botocore.exceptions import ClientError

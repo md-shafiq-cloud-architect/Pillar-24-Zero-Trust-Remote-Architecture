@@ -1,7 +1,7 @@
 # Topic: Non-Employee Contractor & Cross-Enterprise DB Isolation (NIST SP 800-207 Sec 4.3 & 4.4)
 # Keywords/Synonyms: Contractor Isolation, Cross-Enterprise Federated ID, Scoped DB Access
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [4]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [4]
 
 import boto3
 from botocore.exceptions import ClientError

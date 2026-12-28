@@ -1,7 +1,7 @@
 # Topic: Dynamic Cedar Policy Engine Decision Point (NIST SP 800-207 Sec 3.1.1 & 3.3)
 # Keywords/Synonyms: Amazon Verified Permissions, Cedar Policy, Dynamic PDP, Least Privilege
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [2, 3, 5]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [2, 3, 5]
 
 import boto3
 from botocore.exceptions import ClientError

@@ -1,7 +1,7 @@
 # Topic: Multi-Cloud & Satellite Direct-to-Cloud ZTA Routing (NIST SP 800-207 Sec 4.1 & 4.2)
 # Keywords/Synonyms: Multi-Cloud ZTA, Satellite Branch Direct Access, No Legacy VPN Hairpin
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [4, 13]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [4, 13]
 
 import boto3
 from botocore.exceptions import ClientError

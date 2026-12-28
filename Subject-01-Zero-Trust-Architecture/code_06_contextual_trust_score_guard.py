@@ -1,7 +1,7 @@
 # Topic: Contextual Trust Algorithm & Continuous Risk Step-Up (NIST SP 800-207 Sec 3.3.1)
 # Keywords/Synonyms: Trust Algorithm, Confidence Score, GuardDuty Threat Feed, Continuous Verification
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [2, 3, 4]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [2, 3, 4]
 
 import boto3
 from botocore.exceptions import ClientError

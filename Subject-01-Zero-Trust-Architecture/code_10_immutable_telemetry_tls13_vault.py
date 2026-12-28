@@ -1,7 +1,7 @@
 # Topic: Tamper-Proof ZTA Telemetry Vault & TLS 1.3 Metadata Audit (SP 800-207 Sec 5.5 & SP 1800-37)
 # Keywords/Synonyms: S3 Object Lock Compliance, ZTA Log Protection, TLS 1.3 Visibility Metadata
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [4, 13]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [4, 13]
 
 import boto3
 from botocore.exceptions import ClientError

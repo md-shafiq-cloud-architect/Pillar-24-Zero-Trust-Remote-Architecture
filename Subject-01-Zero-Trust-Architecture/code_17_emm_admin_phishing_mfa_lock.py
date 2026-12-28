@@ -1,7 +1,7 @@
 # Topic: EMM Admin Phishing-Resistant MFA & Wipe Blast-Radius Guard (SP 800-124r2 Sec 3.2.2 & 4.3.13)
 # Keywords/Synonyms: EMM Admin MFA, NIST SP 800-63-3 AAL3, Mass Wipe Protection, IAM Condition
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [8, 10]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [8, 10]
 
 import json
 import boto3

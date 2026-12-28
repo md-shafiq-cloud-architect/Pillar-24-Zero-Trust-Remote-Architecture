@@ -1,7 +1,7 @@
 # Topic: Unauthorized Root Certificate & Wireless MitM Eavesdropping Blocker (SP 800-124r2 Sec 3.1.6 & 3.1.8)
 # Keywords/Synonyms: Rogue Certificate Pinning, TLS 1.3 Enforcement, Wireless MitM Blocker, ACM PCA
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [8, 9]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [8, 9]
 
 import boto3
 from botocore.exceptions import ClientError

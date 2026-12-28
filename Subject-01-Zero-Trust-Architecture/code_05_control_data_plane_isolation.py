@@ -1,7 +1,7 @@
 # Topic: Zero-Trust Control Plane vs Data Plane Network Isolation (NIST SP 800-207 Sec 3.4)
 # Keywords/Synonyms: Control Plane Isolation, Data Plane Security Group, Anti-Lateral Movement
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [1, 3, 4]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [1, 3, 4]
 
 import boto3
 from botocore.exceptions import ClientError

@@ -1,7 +1,7 @@
 # Topic: Mobile Device Posture & Root/Jailbreak Quarantine Guard (NIST SP 800-124r2 Sec 3.1.7 & 4.2.1)
 # Keywords/Synonyms: Mobile Root Detection, Jailbreak Quarantine, Device Posture, SSM Compliance
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [7, 8, 9]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [7, 8, 9]
 
 import json
 import boto3

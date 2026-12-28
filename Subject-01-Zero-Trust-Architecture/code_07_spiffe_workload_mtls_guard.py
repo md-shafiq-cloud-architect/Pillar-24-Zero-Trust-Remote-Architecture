@@ -1,7 +1,7 @@
 # Topic: Cloud-Native SPIFFE Workload Identity & Sidecar mTLS (NIST SP 800-207A & SP 800-233)
 # Keywords/Synonyms: SPIFFE ID, Service Mesh Sidecar PEP, Mutual TLS, Cloud-Native ZTA
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [3, 13]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [3, 13]
 
 import boto3
 from botocore.exceptions import ClientError

@@ -1,7 +1,7 @@
 # Topic: Service-to-Service Micro-Segmentation & Enclave PEP (NIST SP 800-207 Sec 3.1.2 & 3.2.2)
 # Keywords/Synonyms: VPC Lattice, Micro-Segmentation, Service Mesh Auth Policy, Enclave ZTA
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [2, 3, 13]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [2, 3, 13]
 
 import json
 import uuid

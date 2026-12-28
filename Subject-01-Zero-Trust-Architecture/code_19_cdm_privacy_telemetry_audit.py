@@ -1,7 +1,7 @@
 # Topic: Continuous Diagnostics (CDM) & GDPR-Safe Privacy Telemetry Audit (SP 800-207 Sec 6.2/6.6 & SP 800-124r2 Sec 5.4)
 # Keywords/Synonyms: DHS CDM Telemetry, NIST Privacy Framework, PII Redaction, Security Hub Audit
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [4, 5, 11]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [4, 5, 11]
 
 import boto3
 from botocore.exceptions import ClientError

@@ -1,7 +1,7 @@
 # Topic: Zero Trust Policy Engine & Identity Trust Provider (NIST SP 800-207 Sec 3.1)
 # Keywords/Synonyms: ZTA PDP, AWS Verified Access, OIDC Trust Provider, Zero Trust Identity
-# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-24
-# Linked Notes: Subject-24 -> Notes [1, 2, 3]
+# Cloud, Pillar & Subject: AWS | Zero Trust & Remote Architecture | Subject-01
+# Linked Notes: Subject-01 -> Notes [1, 2, 3]
 
 import json
 import uuid
